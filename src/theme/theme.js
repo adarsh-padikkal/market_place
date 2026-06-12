@@ -2,39 +2,52 @@ import { createTheme } from '@mui/material/styles';
 
 const theme = createTheme({
   palette: {
-    mode: 'dark',
+    mode: 'light',
     primary: {
-      main: '#00d084', // Vibrant teal/green
-      dark: '#00a368',
-      contrastText: '#121212',
+      main: '#00a650', // MarketPlace Green
+      dark: '#008a42',
+      light: '#33b773',
+      contrastText: '#ffffff',
     },
     secondary: {
-      main: '#7b1fa2', // Deep purple
+      main: '#7b1fa2',
       light: '#ae52d4',
       contrastText: '#ffffff',
     },
     background: {
-      default: '#0f111a', // Very dark blue/grey
-      paper: '#1a1d29',   // Slightly lighter for cards
+      default: '#f4f6f8', // Light grey background
+      paper: '#ffffff',   // White for cards and sidebars
     },
     text: {
-      primary: '#e0e0e0',
-      secondary: '#9e9e9e',
+      primary: '#1a1d20',
+      secondary: '#6c757d',
     },
-    divider: 'rgba(255, 255, 255, 0.12)',
+    divider: 'rgba(0, 0, 0, 0.08)',
   },
   typography: {
-    fontFamily: '"Outfit", "Roboto", "Helvetica", "Arial", sans-serif',
+    fontFamily: '"Outfit", "Inter", "Roboto", "Helvetica", "Arial", sans-serif',
     h1: {
       fontWeight: 700,
     },
     h2: {
-      fontWeight: 600,
+      fontWeight: 700,
     },
     h3: {
+      fontWeight: 700,
+    },
+    h4: {
+      fontWeight: 600,
+    },
+    h5: {
       fontWeight: 600,
     },
     h6: {
+      fontWeight: 600,
+    },
+    subtitle1: {
+      fontWeight: 500,
+    },
+    subtitle2: {
       fontWeight: 500,
     },
     button: {
@@ -43,17 +56,17 @@ const theme = createTheme({
     },
   },
   shape: {
-    borderRadius: 12,
+    borderRadius: 8, // Professional, sharper corners
   },
   components: {
     MuiButton: {
       styleOverrides: {
         root: {
-          borderRadius: 8,
-          padding: '10px 24px',
+          borderRadius: 6,
+          padding: '8px 24px',
           boxShadow: 'none',
           '&:hover': {
-            boxShadow: '0 4px 12px rgba(0, 208, 132, 0.3)',
+            boxShadow: '0 4px 12px rgba(0, 166, 80, 0.2)',
           },
         },
       },
@@ -62,12 +75,12 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           backgroundImage: 'none',
-          boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
-          border: '1px solid rgba(255,255,255,0.05)',
-          transition: 'transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out',
+          boxShadow: '0 4px 16px rgba(0,0,0,0.04)',
+          border: '1px solid rgba(0,0,0,0.06)',
+          transition: 'transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out',
           '&:hover': {
-            transform: 'translateY(-4px)',
-            boxShadow: '0 12px 32px rgba(0,0,0,0.6)',
+            transform: 'translateY(-2px)',
+            boxShadow: '0 8px 24px rgba(0,0,0,0.08)',
           },
         },
       },
@@ -76,15 +89,16 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           '& .MuiOutlinedInput-root': {
-            backgroundColor: 'rgba(255,255,255,0.03)',
+            backgroundColor: '#ffffff',
+            borderRadius: '8px',
             '& fieldset': {
-              borderColor: 'rgba(255,255,255,0.1)',
+              borderColor: 'rgba(0,0,0,0.1)',
             },
             '&:hover fieldset': {
-              borderColor: 'rgba(255,255,255,0.2)',
+              borderColor: 'rgba(0,0,0,0.2)',
             },
             '&.Mui-focused fieldset': {
-              borderColor: '#00d084',
+              borderColor: '#00a650',
             },
           },
         },
@@ -94,9 +108,17 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           backgroundImage: 'none',
-          backgroundColor: 'rgba(15, 17, 26, 0.8)',
-          backdropFilter: 'blur(12px)',
-          boxShadow: '0 4px 20px rgba(0,0,0,0.3)',
+          backgroundColor: '#ffffff',
+          color: '#1a1d20',
+          boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
+        },
+      },
+    },
+    MuiDrawer: {
+      styleOverrides: {
+        paper: {
+          backgroundColor: '#ffffff',
+          borderRight: '1px solid rgba(0,0,0,0.05)',
         },
       },
     },

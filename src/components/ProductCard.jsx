@@ -1,59 +1,75 @@
-import { Card, CardMedia, CardContent, Typography, Box, Chip } from '@mui/material';
-import { LocationOn, AccessTime } from '@mui/icons-material';
+import { Card, CardMedia, CardContent, Typography, Box, IconButton, Chip } from '@mui/material';
+import { FavoriteBorder } from '@mui/icons-material';
 
 const ProductCard = ({ product }) => {
-  const { title, price, category, image, location, dateAdded } = product;
+  const { title, price, image, location, dateAdded } = product;
 
-  const formattedDate = new Date(dateAdded).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric'
-  });
+  // Placeholder relative time function
+  const timeAgo = "2 hours ago"; // In a real app, calculate this based on dateAdded
 
   return (
-    <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-      <Box sx={{ position: 'relative' }}>
+    <Card sx={{ 
+      height: '100%', 
+      display: 'flex', 
+      flexDirection: 'column',
+      overflow: 'hidden'
+    }}>
+      <Box sx={{ position: 'relative', height: 180, backgroundColor: '#f4f6f8' }}>
         <CardMedia
           component="img"
-          height="200"
-          image={image || 'https://via.placeholder.com/400x300?text=No+Image'}
+          height="100%"
+          image={image || 'https://via.placeholder.com/400x300?text=Product'}
           alt={title}
-          sx={{ objectFit: 'cover' }}
+          sx={{ objectFit: 'contain', mixBlendMode: 'multiply', p: 1 }}
         />
+        
+        {/* Favorite Icon */}
+        <IconButton 
+          sx={{ 
+            position: 'absolute', 
+            top: 8, 
+            right: 8, 
+            backgroundColor: 'rgba(255,255,255,0.7)',
+            '&:hover': { backgroundColor: 'white' },
+            width: 32,
+            height: 32
+          }}
+        >
+          <FavoriteBorder sx={{ fontSize: 20, color: 'text.secondary' }} />
+        </IconButton>
+
+        {/* Featured Tag */}
         <Chip 
-          label={category} 
-          color="secondary" 
+          label="FEATURED" 
           size="small" 
           sx={{ 
             position: 'absolute', 
-            top: 10, 
-            right: 10,
-            fontWeight: 'bold',
-            backdropFilter: 'blur(4px)',
-            backgroundColor: 'rgba(123, 31, 162, 0.9)'
+            bottom: 8, 
+            left: 8,
+            fontWeight: 700,
+            fontSize: '0.65rem',
+            backgroundColor: '#00a650',
+            color: 'white',
+            borderRadius: 1,
+            height: 20
           }} 
         />
       </Box>
-      <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
-        <Typography gutterBottom variant="h5" component="h2" sx={{ fontWeight: 600, mb: 1, color: 'primary.main' }}>
-          ${price.toLocaleString()}
-        </Typography>
-        <Typography variant="body1" sx={{ fontWeight: 500, mb: 2, flexGrow: 1, overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
+      <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', p: 2, '&:last-child': { pb: 2 } }}>
+        <Typography variant="subtitle1" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.5, lineHeight: 1.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {title}
         </Typography>
+        <Typography variant="h6" sx={{ fontWeight: 700, color: '#00a650', mb: 2 }}>
+          ₹{price.toLocaleString('en-IN')}
+        </Typography>
         
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 'auto', pt: 2, borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-          <Box display="flex" alignItems="center">
-            <LocationOn sx={{ fontSize: 16, color: 'text.secondary', mr: 0.5 }} />
-            <Typography variant="caption" color="text.secondary">
-              {location}
-            </Typography>
-          </Box>
-          <Box display="flex" alignItems="center">
-            <AccessTime sx={{ fontSize: 16, color: 'text.secondary', mr: 0.5 }} />
-            <Typography variant="caption" color="text.secondary">
-              {formattedDate}
-            </Typography>
-          </Box>
+        <Box sx={{ mt: 'auto' }}>
+          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
+            {location}
+          </Typography>
+          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
+            {timeAgo}
+          </Typography>
         </Box>
       </CardContent>
     </Card>
